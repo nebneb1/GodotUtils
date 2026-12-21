@@ -12,6 +12,8 @@ uniform float radius = 1.0;
 uniform float alpha = 1.0;
 uniform float crop = 1.0;
 uniform vec4 crop_color : source_color = vec4(0,0,0,1);
+uniform vec2 center_offset = vec2(0.f);
+
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
 vec2 distort(vec2 p)
 {
@@ -24,7 +26,7 @@ vec2 distort(vec2 p)
 
 void fragment()
 {
-	vec2 xy = (SCREEN_UV * 2.0 - 1.0);
+	vec2 xy = (SCREEN_UV * 2.0 - 1.0) + center_offset;
 
 	xy = vec2(xy.x * aspect, xy.y);
 
