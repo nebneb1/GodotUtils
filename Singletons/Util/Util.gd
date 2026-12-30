@@ -47,10 +47,10 @@ var input_group : String = "default"
 var quit_thread_flag : int = 0
 
 var window_center : Vector2:
-	get(): return get_viewport().size / 2.0
+	get(): return get_window().size / 2.0
 
 var window_size : Vector2:
-	get(): return get_viewport().size
+	get(): return get_window().size
 
 var _breathe_properties : Dictionary[Array, Dictionary] = {}
 var _breathe_methods : Dictionary[Callable, Dictionary] = {}
